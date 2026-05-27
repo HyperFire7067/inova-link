@@ -1,0 +1,29 @@
+<aside class="sidebar" data-sidebar>
+  <div class="sidebar-header">
+    <a class="brand" href="/app">
+      <img src="/imagens/logo.png" alt="Inova Link">
+      <span class="brand-word">INOVA<span>LINK</span></span>
+    </a>
+  </div>
+  <nav class="sidebar-nav">
+    <% [
+      { label: "Dashboard", path: "/app" },
+      { label: "Comunicados", path: "/app/comunicados" },
+      { label: "Chat", path: "/app/chat" },
+      { label: "Feedback", path: "/app/feedback" },
+      { label: "Reconhecimento", path: "/app/reconhecimento" },
+      { label: "Universidade", path: "/app/universidade" }
+    ].forEach((item) => { %>
+      <a class="sidebar-link <%= active === item.path ? 'active' : '' %>" href="<%= item.path %>"><%= item.label %></a>
+    <% }) %>
+  </nav>
+  <div class="sidebar-bottom sidebar-nav">
+    <% [
+      { label: "Perfil", path: "/app/perfil" },
+      { label: "Configuracoes", path: "/app/configuracoes" },
+      { label: "Sair", path: "/" }
+    ].forEach((item) => { %>
+      <a class="sidebar-link <%= active === item.path ? 'active' : '' %>" href="<%= item.path %>"><%= item.label %></a>
+    <% }) %>
+  </div>
+</aside>

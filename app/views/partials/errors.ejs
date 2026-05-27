@@ -1,0 +1,10 @@
+<% if (errors && errors.length) { %>
+  <div class="errors">
+    <strong>Revise os campos abaixo:</strong>
+    <ul>
+      <% errors.forEach((erro) => { %>
+        <li><%= erro.mensagem %></li>
+      <% }) %>
+    </ul>
+  </div>
+<% } %>

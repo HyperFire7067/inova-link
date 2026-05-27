@@ -1,0 +1,61 @@
+<%- include("../partials/head", { titulo: titulo }) %>
+<%- include("../partials/app-shell-start", { active: active }) %>
+
+<% const contatos = dados.canais.concat(dados.dms.map((dm) => Object.assign({}, dm, { tipo: "dm" }))); %>
+<% const canalInfo = contatos.find((item) => item.id === dados.canalAtivo) || dados.canais[0]; %>
+
+<section class="page-header">
+  <div>
+    <h1>Chat Corporativo</h1>
+    <p>Canais e mensagens diretas convertidos para rota MVC.</p>
+  </div>
+</section>
+
+<%- include("../partials/errors", { errors: errors }) %>
+
+<section class="chat-layout">
+  <aside class="chat-nav">
+    <input class="filter-input" placeholder="Buscar...">
+    <h3>Canais</h3>
+    <% dados.canais.forEach((canal) => { %>
+      <a class="chat-link <%= canal.id === dados.canalAtivo ? 'active' : '' %>" href="/app/chat?canal=<%= canal.id %>">
+        <span># <%= canal.nome %></span>
+        <% if (canal.unread > 0) { %><small><%= canal.unread %></small><% } %>
+      </a>
+    <% }) %>
+    <h3>Mensagens diretas</h3>
+    <% dados.dms.forEach((dm) => { %>
+      <a class="chat-link <%= dm.id === dados.canalAtivo ? 'active' : '' %>" href="/app/chat?canal=<%= dm.id %>">
+        <span><%= dm.nome %></span>
+        <% if (dm.unread > 0) { %><small><%= dm.unread %></small><% } %>
+      </a>
+    <% }) %>
+  </aside>
+
+  <div class="chat-room">
+    <header class="chat-head">
+      <strong><%= canalInfo.tipo === "dm" ? canalInfo.nome : "#" + canalInfo.nome %></strong>
+      <p class="metric-label">Mensagens em tempo real simuladas por POST no servidor.</p>
+    </header>
+    <div class="messages">
+      <% dados.mensagens.forEach((mensagem) => { %>
+        <div class="message <%= mensagem.proprio ? 'own' : '' %>">
+          <span class="avatar small"><%= mensagem.avatar %></span>
+          <div class="bubble">
+            <strong><%= mensagem.autor %></strong>
+            <p class="card-text" style="margin-top:4px"><%= mensagem.texto %></p>
+            <small class="metric-label"><%= mensagem.hora %></small>
+          </div>
+        </div>
+      <% }) %>
+    </div>
+    <form class="chat-form" action="/app/chat" method="post">
+      <input type="hidden" name="canalId" value="<%= dados.canalAtivo %>">
+      <input class="filter-input" name="texto" placeholder="Mensagem em <%= canalInfo.nome %>" required>
+      <button class="btn btn-primary" type="submit">Enviar</button>
+    </form>
+  </div>
+</section>
+
+<%- include("../partials/app-shell-end") %>
+<%- include("../partials/footer") %>

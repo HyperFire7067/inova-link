@@ -1,0 +1,8 @@
+<div class="app-topbar">
+  <button class="btn btn-outline" type="button" data-sidebar-toggle>Menu</button>
+  <a class="brand" href="/app"><span class="brand-word">INOVA<span>LINK</span></span></a>
+</div>
+<div class="app-shell">
+  <%- include("app-sidebar", { active: active }) %>
+  <main class="app-main">
+    <%- include("flash") %>

@@ -1,0 +1,104 @@
+<%- include("../partials/head", { titulo: titulo }) %>
+<%- include("../partials/app-shell-start", { active: active }) %>
+
+<section class="page-header">
+  <div>
+    <h1>Feedback Continuo</h1>
+    <p>Desempenho, metas e historico profissional.</p>
+  </div>
+</section>
+
+<section class="grid grid-3" style="margin-bottom:20px">
+  <article class="metric-card card"><span class="metric-label">Nota geral</span><strong style="color:var(--accent)">8.7</strong><small>+0.6 vs Q1</small></article>
+  <article class="metric-card card"><span class="metric-label">Feedbacks recebidos</span><strong style="color:var(--primary)">14</strong><small>neste trimestre</small></article>
+  <article class="metric-card card"><span class="metric-label">Metas concluidas</span><strong style="color:var(--violet)">3/7</strong><small>no periodo</small></article>
+</section>
+
+<section class="grid grid-2" style="margin-bottom:20px">
+  <article class="card">
+    <h2 style="font-size:1rem">Competencias avaliadas</h2>
+    <div class="list" style="margin-top:16px">
+      <% dados.competencias.forEach((competencia) => { %>
+        <div>
+          <div class="meta"><span><%= competencia.nome %></span><span><%= competencia.valor %>%</span></div>
+          <div class="progress"><span style="width:<%= competencia.valor %>%"></span></div>
+        </div>
+      <% }) %>
+    </div>
+  </article>
+  <article class="card">
+    <h2 style="font-size:1rem">Evolucao por periodo</h2>
+    <div class="chart-bars">
+      <% dados.evolucao.forEach((item) => { %>
+        <div class="bar">
+          <span style="height:<%= item.nota * 16 %>px"></span>
+          <span><%= item.periodo %></span>
+        </div>
+      <% }) %>
+    </div>
+  </article>
+</section>
+
+<section class="grid grid-2">
+  <div class="grid">
+    <article class="card">
+      <h2 style="font-size:1rem">Feedbacks</h2>
+      <div class="list" style="margin-top:16px">
+        <% dados.feedbacks.forEach((feedback) => { %>
+          <div class="list-item">
+            <span class="avatar small"><%= feedback.avatar %></span>
+            <div>
+              <strong><%= feedback.de %></strong>
+              <span class="metric-label"><%= feedback.categoria %> - nota <%= feedback.nota %></span>
+              <p class="card-text"><%= feedback.texto %></p>
+            </div>
+          </div>
+        <% }) %>
+      </div>
+    </article>
+    <article class="card">
+      <h2 style="font-size:1rem">Metas</h2>
+      <div class="list" style="margin-top:16px">
+        <% dados.metas.forEach((meta) => { %>
+          <div>
+            <div class="meta"><span><%= meta.titulo %></span><span><%= meta.progresso %>%</span></div>
+            <div class="progress"><span style="width:<%= meta.progresso %>%"></span></div>
+            <small class="metric-label">Prazo: <%= meta.prazo %></small>
+          </div>
+        <% }) %>
+      </div>
+    </article>
+  </div>
+
+  <aside class="card">
+    <h2 style="font-size:1rem">Enviar feedback</h2>
+    <p class="card-text">Registro gravado pelo model quando o banco estiver disponivel.</p>
+    <%- include("../partials/errors", { errors: errors }) %>
+    <form class="form-stack" action="/app/feedback" method="post">
+      <div class="field">
+        <label for="destinatario">Destinatario</label>
+        <input id="destinatario" name="destinatario" value="<%= old.destinatario || '' %>" placeholder="Para: Nome Sobrenome" required>
+      </div>
+      <div class="field">
+        <label for="categoria">Categoria</label>
+        <select id="categoria" name="categoria" required>
+          <% ["Comunicacao", "Lideranca", "Proatividade", "Tecnico", "Colaboracao", "Inovacao"].forEach((cat) => { %>
+            <option value="<%= cat %>" <%= old.categoria === cat ? 'selected' : '' %>><%= cat %></option>
+          <% }) %>
+        </select>
+      </div>
+      <div class="field">
+        <label for="nota">Nota</label>
+        <input id="nota" name="nota" type="number" min="1" max="5" step="0.5" value="<%= old.nota || '4.5' %>" required>
+      </div>
+      <div class="field">
+        <label for="texto">Feedback</label>
+        <textarea id="texto" name="texto" required><%= old.texto || '' %></textarea>
+      </div>
+      <button class="btn btn-primary" type="submit">Enviar feedback</button>
+    </form>
+  </aside>
+</section>
+
+<%- include("../partials/app-shell-end") %>
+<%- include("../partials/footer") %>

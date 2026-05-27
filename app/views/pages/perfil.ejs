@@ -1,0 +1,78 @@
+<%- include("../partials/head", { titulo: titulo }) %>
+<%- include("../partials/app-shell-start", { active: active }) %>
+
+<section class="grid grid-3">
+  <aside class="grid">
+    <article class="card" style="text-align:center">
+      <span class="avatar" style="width:78px;height:78px;font-size:1.4rem;margin:0 auto 14px"><%= perfil.avatar %></span>
+      <h1 style="font-size:1.2rem"><%= perfil.nome %></h1>
+      <p class="metric-label"><%= perfil.cargo %></p>
+      <p class="metric-label"><%= perfil.empresa %> - <%= perfil.local %></p>
+      <button class="btn btn-soft" type="button" style="margin-top:16px">Editar perfil</button>
+    </article>
+
+    <article class="card">
+      <h2 style="font-size:1rem">Informacoes</h2>
+      <div class="list" style="margin-top:14px">
+        <div><span class="metric-label">E-mail</span><br><strong><%= perfil.email %></strong></div>
+        <div><span class="metric-label">Telefone</span><br><strong><%= perfil.telefone %></strong></div>
+        <div><span class="metric-label">Regime</span><br><strong><%= perfil.regime %></strong></div>
+        <div><span class="metric-label">Na empresa desde</span><br><strong><%= perfil.desde %></strong></div>
+      </div>
+    </article>
+  </aside>
+
+  <section class="grid span-2">
+    <div class="grid grid-4">
+      <article class="metric-card card"><span class="metric-label">Nota geral</span><strong>8.7</strong></article>
+      <article class="metric-card card"><span class="metric-label">Feedbacks</span><strong>14</strong></article>
+      <article class="metric-card card"><span class="metric-label">Cursos</span><strong>6</strong></article>
+      <article class="metric-card card"><span class="metric-label">Ranking</span><strong>#4</strong></article>
+    </div>
+
+    <article class="card">
+      <h2 style="font-size:1rem">Sobre</h2>
+      <p class="card-text"><%= perfil.sobre %></p>
+    </article>
+
+    <article class="card">
+      <h2 style="font-size:1rem">Habilidades</h2>
+      <div class="pill-row" style="flex-wrap:wrap;margin-top:14px">
+        <% perfil.habilidades.forEach((habilidade) => { %>
+          <span class="pill"><%= habilidade %></span>
+        <% }) %>
+      </div>
+    </article>
+
+    <article class="card">
+      <h2 style="font-size:1rem">Certificados</h2>
+      <div class="list" style="margin-top:14px">
+        <% perfil.certificados.forEach((certificado) => { %>
+          <div class="list-item">
+            <span class="avatar small">OK</span>
+            <span>
+              <strong><%= certificado.titulo %></strong>
+              <span class="metric-label"><%= certificado.emissor %> - <%= certificado.data %></span>
+            </span>
+          </div>
+        <% }) %>
+      </div>
+    </article>
+
+    <article class="card">
+      <h2 style="font-size:1rem">Atividade recente</h2>
+      <div class="list" style="margin-top:14px">
+        <% perfil.historico.forEach((item) => { %>
+          <div class="list-item">
+            <span class="avatar small" style="background:<%= item.cor %>"><%= item.tipo.substring(0, 2).toUpperCase() %></span>
+            <span style="flex:1"><%= item.texto %></span>
+            <small class="metric-label"><%= item.data %></small>
+          </div>
+        <% }) %>
+      </div>
+    </article>
+  </section>
+</section>
+
+<%- include("../partials/app-shell-end") %>
+<%- include("../partials/footer") %>

@@ -1,0 +1,70 @@
+<%- include("../partials/head", { titulo: titulo }) %>
+
+<main class="auth-layout">
+  <section class="auth-side">
+    <a class="brand" href="/">
+      <img src="/imagens/logo.png" alt="Inova Link">
+      <span class="brand-word">INOVA<span>LINK</span></span>
+    </a>
+    <div>
+      <h1>Comunicacao corporativa reimaginada.</h1>
+      <p style="margin-top:16px">Centralize comunicados, equipes e treinamentos em um unico hub moderno e seguro.</p>
+      <div class="grid" style="margin-top:26px">
+        <div class="list-item"><strong>2FA</strong><span>Autenticacao em duas etapas.</span></div>
+        <div class="list-item"><strong>LGPD</strong><span>Fluxo preparado para governanca de dados.</span></div>
+        <div class="list-item"><strong>MVC</strong><span>Rotas, model e views EJS organizadas.</span></div>
+      </div>
+    </div>
+    <small>© 2026 Inova Link. Plataforma corporativa segura.</small>
+  </section>
+
+  <section class="auth-card">
+    <a class="brand" href="/" style="margin-bottom:28px">
+      <img src="/imagens/logo.png" alt="Inova Link">
+      <span class="brand-word">INOVA<span>LINK</span></span>
+    </a>
+    <%- include("../partials/flash") %>
+    <%- include("../partials/errors", { errors: errors }) %>
+
+    <% if (step === "2fa") { %>
+      <h1>Verificacao em duas etapas</h1>
+      <p style="margin-top:8px">Digite o codigo enviado para <strong><%= old.email || "seu e-mail" %></strong>.</p>
+      <% if (typeof avisoCodigo !== "undefined") { %>
+        <p class="field-help"><%= avisoCodigo %></p>
+      <% } %>
+      <form class="form-stack" action="/login/2fa" method="post">
+        <input type="hidden" name="email" value="<%= old.email || '' %>">
+        <div class="field">
+          <label for="codigo">Codigo de verificacao</label>
+          <input id="codigo" name="codigo" inputmode="numeric" maxlength="6" placeholder="000000" required>
+        </div>
+        <button class="btn btn-primary" type="submit">Confirmar acesso</button>
+        <a class="btn btn-outline" href="/login">Voltar ao login</a>
+      </form>
+    <% } else { %>
+      <h1>Bem-vindo de volta</h1>
+      <p style="margin-top:8px">Acesse sua conta corporativa.</p>
+      <form class="form-stack" action="/login" method="post">
+        <div class="field">
+          <label for="email">E-mail corporativo</label>
+          <input id="email" name="email" type="email" value="<%= old.email || '' %>" placeholder="voce@empresa.com.br" required>
+        </div>
+        <div class="field">
+          <label for="senha">Senha</label>
+          <div class="input-action">
+            <input id="senha" name="senha" type="password" placeholder="********" required>
+            <button class="btn btn-outline" type="button" data-toggle-password="#senha">Mostrar</button>
+          </div>
+        </div>
+        <label class="list-item" style="justify-content:flex-start">
+          <input type="checkbox" name="lembrar" value="1">
+          <span>Manter conectado</span>
+        </label>
+        <button class="btn btn-primary" type="submit">Entrar</button>
+      </form>
+      <p style="margin-top:22px">Nao tem uma conta? <a style="color:var(--accent)" href="/cadastro">Criar conta</a></p>
+    <% } %>
+  </section>
+</main>
+
+<%- include("../partials/footer") %>

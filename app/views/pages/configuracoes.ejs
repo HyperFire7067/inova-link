@@ -1,0 +1,94 @@
+<%- include("../partials/head", { titulo: titulo }) %>
+<%- include("../partials/app-shell-start", { active: active }) %>
+
+<section class="page-header">
+  <div>
+    <h1>Configuracoes</h1>
+    <p>Gerencie sua conta, seguranca e preferencias.</p>
+  </div>
+</section>
+
+<section class="grid grid-2">
+  <article class="card">
+    <h2 style="font-size:1rem">Informacoes pessoais</h2>
+    <form class="form-stack" action="/app/configuracoes" method="post">
+      <div class="grid grid-2">
+        <div class="field">
+          <label>Nome completo</label>
+          <input name="nome" value="<%= dados.perfil.nome %>">
+        </div>
+        <div class="field">
+          <label>E-mail corporativo</label>
+          <input name="email" value="<%= dados.perfil.email %>">
+        </div>
+        <div class="field">
+          <label>Cargo</label>
+          <input name="cargo" value="<%= dados.perfil.cargo %>">
+        </div>
+        <div class="field">
+          <label>Localizacao</label>
+          <input name="local" value="<%= dados.perfil.local %>">
+        </div>
+      </div>
+      <h3 style="font-size:.95rem">Notificacoes</h3>
+      <% dados.notificacoes.forEach((notif) => { %>
+        <label class="list-item" style="justify-content:flex-start">
+          <input type="checkbox" name="<%= notif.chave %>" value="1" <%= notif.ativo ? 'checked' : '' %>>
+          <span>
+            <strong><%= notif.titulo %></strong>
+            <span class="metric-label"><%= notif.descricao %></span>
+          </span>
+        </label>
+      <% }) %>
+      <button class="btn btn-primary" type="submit">Salvar alteracoes</button>
+    </form>
+  </article>
+
+  <div class="grid">
+    <article class="card">
+      <h2 style="font-size:1rem">Seguranca</h2>
+      <form class="form-stack" action="/app/configuracoes" method="post">
+        <div class="field">
+          <label for="senhaAtual">Senha atual</label>
+          <input id="senhaAtual" name="senhaAtual" type="password" placeholder="********">
+        </div>
+        <div class="field">
+          <label for="novaSenha">Nova senha</label>
+          <input id="novaSenha" name="novaSenha" type="password" placeholder="Minimo 8 caracteres">
+        </div>
+        <label class="list-item" style="justify-content:flex-start">
+          <input type="checkbox" name="twoFA" value="1" checked>
+          <span>Autenticacao em dois fatores ativa</span>
+        </label>
+        <button class="btn btn-soft" type="submit">Atualizar seguranca</button>
+      </form>
+    </article>
+
+    <article class="card">
+      <h2 style="font-size:1rem">Logs de acesso</h2>
+      <div class="list" style="margin-top:14px">
+        <% dados.logs.forEach((log) => { %>
+          <div class="list-item">
+            <span style="flex:1">
+              <strong><%= log.acao %></strong>
+              <span class="metric-label"><%= log.dispositivo %> - <%= log.local %></span>
+            </span>
+            <small class="metric-label"><%= log.data %></small>
+          </div>
+        <% }) %>
+      </div>
+    </article>
+
+    <article class="card danger-zone">
+      <h2 style="font-size:1rem;color:var(--danger)">Zona de perigo</h2>
+      <p class="card-text">Encerrar a sessao ou solicitar pausa, desativacao e exclusao da conta.</p>
+      <div class="hero-actions">
+        <a class="btn btn-outline" href="/">Sair da conta</a>
+        <a class="btn btn-danger" href="/exclusao-conta">Excluir conta</a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<%- include("../partials/app-shell-end") %>
+<%- include("../partials/footer") %>

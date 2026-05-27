@@ -1,0 +1,94 @@
+<%- include("../partials/head", { titulo: titulo }) %>
+<%- include("../partials/public-nav") %>
+<%- include("../partials/flash") %>
+
+<main class="page">
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">Plataforma corporativa integrada</span>
+        <h1>A comunicacao inteligente <span>da sua empresa</span></h1>
+        <p class="lead">
+          Centralize comunicados, chat corporativo, feedback, treinamentos e reconhecimento em uma plataforma moderna e segura.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="/app">Acessar plataforma</a>
+          <a class="btn btn-outline" href="/cadastro">Criar conta</a>
+        </div>
+      </div>
+
+      <div class="hero-panel">
+        <div class="hero-metric">
+          <% dados.estatisticas.forEach((item) => { %>
+            <div class="metric-tile">
+              <span class="metric-value"><%= item.valor %></span>
+              <span class="metric-label"><%= item.rotulo %></span>
+            </div>
+          <% }) %>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="modulos" class="section">
+    <div class="container">
+      <div class="section-title">
+        <h2>Tudo em um so lugar</h2>
+        <p>Os principais modulos do prototipo foram reorganizados em paginas EJS dentro do MVC.</p>
+      </div>
+      <div class="grid grid-3">
+        <% dados.modulos.forEach((modulo) => { %>
+          <article class="card">
+            <div class="metric-value" style="font-size:1rem;color:<%= modulo.cor %>"><%= modulo.titulo %></div>
+            <p class="card-text"><%= modulo.descricao %></p>
+          </article>
+        <% }) %>
+      </div>
+    </div>
+  </section>
+
+  <section id="funcionalidades" class="section" style="background:#21131d">
+    <div class="container">
+      <div class="section-title">
+        <h2>Por que equipes escolhem a Inova Link?</h2>
+        <p>Fluxos pensados para comunicacao interna, desenvolvimento e cultura corporativa.</p>
+      </div>
+      <div class="grid grid-4">
+        <% dados.beneficios.forEach((beneficio) => { %>
+          <article class="card">
+            <h3 class="card-title"><%= beneficio.titulo %></h3>
+            <p class="card-text"><%= beneficio.descricao %></p>
+          </article>
+        <% }) %>
+      </div>
+    </div>
+  </section>
+
+  <section id="depoimentos" class="section">
+    <div class="container">
+      <div class="section-title">
+        <h2>Resultados percebidos pelas liderancas</h2>
+      </div>
+      <div class="grid grid-3">
+        <% dados.depoimentos.forEach((depoimento) => { %>
+          <article class="card">
+            <div class="list-item" style="padding:0;background:transparent">
+              <span class="avatar"><%= depoimento.avatar %></span>
+              <div>
+                <strong><%= depoimento.nome %></strong>
+                <div class="metric-label"><%= depoimento.cargo %></div>
+              </div>
+            </div>
+            <p class="card-text"><%= depoimento.texto %></p>
+          </article>
+        <% }) %>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">© 2026 Inova Link. Todos os direitos reservados.</div>
+</footer>
+
+<%- include("../partials/footer") %>

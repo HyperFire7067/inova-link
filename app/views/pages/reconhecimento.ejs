@@ -1,0 +1,77 @@
+<%- include("../partials/head", { titulo: titulo }) %>
+<%- include("../partials/app-shell-start", { active: active }) %>
+
+<section class="page-header">
+  <div>
+    <h1>Reconhecimento e Engajamento</h1>
+    <p>Celebre conquistas e destaque quem faz a diferenca.</p>
+  </div>
+</section>
+
+<section class="grid grid-3">
+  <article class="card span-2">
+    <h2 style="font-size:1rem">Ranking do mes - Maio 2026</h2>
+    <div class="list" style="margin-top:16px">
+      <% dados.ranking.forEach((pessoa) => { %>
+        <div class="list-item" style="<%= pessoa.eu ? 'border:1px solid rgba(205,91,81,.28);background:rgba(205,91,81,.1)' : '' %>">
+          <span class="ranking-pos">#<%= pessoa.pos %></span>
+          <span class="avatar small"><%= pessoa.avatar %></span>
+          <span style="flex:1">
+            <strong><%= pessoa.nome %> <%= pessoa.eu ? '(voce)' : '' %></strong>
+            <span class="metric-label"><%= pessoa.setor %> - <%= pessoa.badges %> badges</span>
+          </span>
+          <strong><%= pessoa.pontos.toLocaleString("pt-BR") %></strong>
+        </div>
+      <% }) %>
+    </div>
+  </article>
+
+  <aside class="card">
+    <h2 style="font-size:1rem">Badges</h2>
+    <div class="grid" style="margin-top:16px">
+      <% dados.badges.forEach((badge) => { %>
+        <div class="list-item" style="<%= badge.conquistado ? '' : 'opacity:.58' %>">
+          <span class="avatar small" style="background:<%= badge.cor %>"><%= badge.simbolo %></span>
+          <span>
+            <strong><%= badge.nome %></strong>
+            <span class="metric-label"><%= badge.descricao %></span>
+          </span>
+        </div>
+      <% }) %>
+    </div>
+  </aside>
+
+  <article class="card span-2">
+    <h2 style="font-size:1rem">Destaques do mes</h2>
+    <div class="grid" style="margin-top:16px">
+      <% dados.destaques.forEach((destaque) => { %>
+        <div class="list-item">
+          <span class="avatar small"><%= destaque.avatar %></span>
+          <span>
+            <strong><%= destaque.nome %> - <%= destaque.setor %></strong>
+            <p class="card-text"><%= destaque.motivo %></p>
+            <small class="metric-label"><%= destaque.curtidas %> curtidas</small>
+          </span>
+        </div>
+      <% }) %>
+    </div>
+  </article>
+
+  <aside class="card">
+    <h2 style="font-size:1rem">Aniversariantes</h2>
+    <div class="list" style="margin-top:16px">
+      <% dados.aniversariantes.forEach((pessoa) => { %>
+        <div class="list-item">
+          <span class="avatar small"><%= pessoa.avatar %></span>
+          <span>
+            <strong><%= pessoa.nome %></strong>
+            <span class="metric-label"><%= pessoa.data %></span>
+          </span>
+        </div>
+      <% }) %>
+    </div>
+  </aside>
+</section>
+
+<%- include("../partials/app-shell-end") %>
+<%- include("../partials/footer") %>

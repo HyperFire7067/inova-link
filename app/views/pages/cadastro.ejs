@@ -1,0 +1,89 @@
+<%- include("../partials/head", { titulo: titulo }) %>
+
+<main class="auth-layout">
+  <section class="auth-side">
+    <a class="brand" href="/">
+      <img src="/imagens/logo.png" alt="Inova Link">
+      <span class="brand-word">INOVA<span>LINK</span></span>
+    </a>
+    <div>
+      <h1>Cadastro corporativo guiado.</h1>
+      <p style="margin-top:16px">O formulario do prototipo foi convertido para um fluxo EJS validado no servidor.</p>
+      <div class="grid" style="margin-top:26px">
+        <div class="list-item"><strong>01</strong><span>Dados de acesso</span></div>
+        <div class="list-item"><strong>02</strong><span>Cargo, setor e permissao</span></div>
+        <div class="list-item"><strong>03</strong><span>Registro pelo model MVC</span></div>
+      </div>
+    </div>
+    <small>© 2026 Inova Link. Todos os dados sao protegidos pela LGPD.</small>
+  </section>
+
+  <section class="auth-card">
+    <a class="brand" href="/" style="margin-bottom:28px">
+      <img src="/imagens/logo.png" alt="Inova Link">
+      <span class="brand-word">INOVA<span>LINK</span></span>
+    </a>
+    <h1>Criar conta</h1>
+    <p style="margin-top:8px">Preencha seus dados de acesso e perfil corporativo.</p>
+    <%- include("../partials/errors", { errors: errors }) %>
+
+    <form class="form-stack" action="/cadastro" method="post">
+      <div class="field">
+        <label for="nomeCompleto">Nome completo</label>
+        <input id="nomeCompleto" name="nomeCompleto" value="<%= old.nomeCompleto || '' %>" required>
+      </div>
+      <div class="field">
+        <label for="email">E-mail corporativo</label>
+        <input id="email" name="email" type="email" value="<%= old.email || '' %>" required>
+      </div>
+      <div class="grid grid-2">
+        <div class="field">
+          <label for="senha">Senha</label>
+          <input id="senha" name="senha" type="password" minlength="8" required>
+        </div>
+        <div class="field">
+          <label for="confirmSenha">Confirmar senha</label>
+          <input id="confirmSenha" name="confirmSenha" type="password" minlength="8" required>
+        </div>
+      </div>
+      <div class="grid grid-2">
+        <div class="field">
+          <label for="cargo">Cargo</label>
+          <select id="cargo" name="cargo" required>
+            <option value="">Selecione</option>
+            <% cargos.forEach((cargo) => { %>
+              <option value="<%= cargo %>" <%= old.cargo === cargo ? 'selected' : '' %>><%= cargo %></option>
+            <% }) %>
+          </select>
+        </div>
+        <div class="field">
+          <label for="setor">Setor</label>
+          <select id="setor" name="setor" required>
+            <option value="">Selecione</option>
+            <% setores.forEach((setor) => { %>
+              <option value="<%= setor %>" <%= old.setor === setor ? 'selected' : '' %>><%= setor %></option>
+            <% }) %>
+          </select>
+        </div>
+      </div>
+      <div>
+        <span class="field-label">Nivel de acesso</span>
+        <div class="radio-grid">
+          <% niveisAcesso.forEach((nivel) => { %>
+            <label class="radio-card">
+              <input type="radio" name="nivelAcesso" value="<%= nivel.id %>" <%= (old.nivelAcesso || 'colaborador') === nivel.id ? 'checked' : '' %>>
+              <span>
+                <strong><%= nivel.label %></strong><br>
+                <small class="metric-label"><%= nivel.desc %></small>
+              </span>
+            </label>
+          <% }) %>
+        </div>
+      </div>
+      <button class="btn btn-primary" type="submit">Criar conta</button>
+    </form>
+    <p style="margin-top:22px">Ja tem uma conta? <a style="color:var(--accent)" href="/login">Faca login</a></p>
+  </section>
+</main>
+
+<%- include("../partials/footer") %>

@@ -1,0 +1,99 @@
+<%- include("../partials/head", { titulo: titulo }) %>
+<%- include("../partials/app-shell-start", { active: active }) %>
+
+<section class="page-header">
+  <div>
+    <h1>Comunicados</h1>
+    <p>Portal interno de noticias corporativas.</p>
+  </div>
+</section>
+
+<form class="filters" action="/app/comunicados" method="get">
+  <input class="filter-input" name="busca" value="<%= filtro.busca || '' %>" placeholder="Buscar comunicados...">
+  <button class="btn btn-outline" type="submit">Buscar</button>
+</form>
+
+<div class="pill-row" style="margin-bottom:18px">
+  <% categorias.forEach((categoria) => { %>
+    <a class="pill <%= filtro.categoria === categoria ? 'active' : '' %>" href="/app/comunicados?categoria=<%= encodeURIComponent(categoria) %>&busca=<%= encodeURIComponent(filtro.busca || '') %>"><%= categoria %></a>
+  <% }) %>
+</div>
+
+<div class="grid grid-2">
+  <section class="grid">
+    <% if (comunicados.length) { %>
+      <% comunicados.forEach((comunicado) => { %>
+        <article class="card comunicado <%= comunicado.tipo %>">
+          <div class="meta">
+            <span><%= comunicado.categoria %> - <%= comunicado.autor %></span>
+            <span><%= comunicado.data %></span>
+          </div>
+          <h2 style="font-size:1.05rem"><%= comunicado.titulo %></h2>
+          <p class="card-text"><%= comunicado.conteudo %></p>
+          <div class="meta">
+            <span><%= comunicado.tag %></span>
+            <span><%= comunicado.reacoes %> reacoes - <%= comunicado.comentarios %> comentarios</span>
+          </div>
+        </article>
+      <% }) %>
+    <% } else { %>
+      <article class="card">Nenhum comunicado encontrado.</article>
+    <% } %>
+  </section>
+
+  <aside class="card">
+    <h2 style="font-size:1rem">Publicar comunicado</h2>
+    <p class="card-text">Formulario convertido para rota POST no Express.</p>
+    <%- include("../partials/errors", { errors: errors }) %>
+    <form class="form-stack" action="/app/comunicados" method="post">
+      <div class="field">
+        <label for="tituloComunicado">Titulo</label>
+        <input id="tituloComunicado" name="titulo" value="<%= old.titulo || '' %>" required>
+      </div>
+      <div class="grid grid-2">
+        <div class="field">
+          <label for="autorComunicado">Autor</label>
+          <input id="autorComunicado" name="autor" value="<%= old.autor || 'Comunicacao Interna' %>" required>
+        </div>
+        <div class="field">
+          <label for="setorComunicado">Setor</label>
+          <input id="setorComunicado" name="setor" value="<%= old.setor || 'RH' %>" required>
+        </div>
+      </div>
+      <div class="grid grid-2">
+        <div class="field">
+          <label for="categoriaComunicado">Categoria</label>
+          <select id="categoriaComunicado" name="categoria" required>
+            <% categorias.filter((cat) => cat !== "Todos").forEach((categoria) => { %>
+              <option value="<%= categoria %>" <%= old.categoria === categoria ? 'selected' : '' %>><%= categoria %></option>
+            <% }) %>
+          </select>
+        </div>
+        <div class="field">
+          <label for="tipoComunicado">Tipo</label>
+          <select id="tipoComunicado" name="tipo">
+            <% ["info", "importante", "sucesso", "alerta"].forEach((tipo) => { %>
+              <option value="<%= tipo %>" <%= old.tipo === tipo ? 'selected' : '' %>><%= tipo %></option>
+            <% }) %>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="conteudoComunicado">Conteudo</label>
+        <textarea id="conteudoComunicado" name="conteudo" required><%= old.conteudo || '' %></textarea>
+      </div>
+      <div class="field">
+        <label for="tagComunicado">Tags</label>
+        <input id="tagComunicado" name="tag" value="<%= old.tag || '' %>" placeholder="#rh #aviso">
+      </div>
+      <label class="list-item" style="justify-content:flex-start">
+        <input type="checkbox" name="fixado" value="1" <%= old.fixado ? 'checked' : '' %>>
+        <span>Fixar no topo</span>
+      </label>
+      <button class="btn btn-primary" type="submit">Publicar</button>
+    </form>
+  </aside>
+</div>
+
+<%- include("../partials/app-shell-end") %>
+<%- include("../partials/footer") %>

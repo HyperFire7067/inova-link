@@ -1,0 +1,62 @@
+<%- include("../partials/head", { titulo: titulo }) %>
+<%- include("../partials/app-shell-start", { active: active }) %>
+
+<section class="page-header">
+  <div>
+    <h1>Universidade Corporativa</h1>
+    <p>Cursos, trilhas e certificacoes para desenvolvimento profissional.</p>
+  </div>
+</section>
+
+<section class="grid grid-4" style="margin-bottom:18px">
+  <article class="metric-card card"><span class="metric-label">Cursos disponiveis</span><strong>47</strong></article>
+  <article class="metric-card card"><span class="metric-label">Horas concluidas</span><strong>12h</strong></article>
+  <article class="metric-card card"><span class="metric-label">Certificados</span><strong>2</strong></article>
+  <article class="metric-card card"><span class="metric-label">Colegas estudando</span><strong>312</strong></article>
+</section>
+
+<div class="pill-row" style="margin-bottom:14px">
+  <% [
+    { id: "catalogo", label: "Catalogo" },
+    { id: "em_andamento", label: "Em andamento" },
+    { id: "certificados", label: "Certificados" }
+  ].forEach((aba) => { %>
+    <a class="pill <%= filtro.aba === aba.id ? 'active' : '' %>" href="/app/universidade?aba=<%= aba.id %>&categoria=<%= encodeURIComponent(filtro.categoria) %>&busca=<%= encodeURIComponent(filtro.busca || '') %>"><%= aba.label %></a>
+  <% }) %>
+</div>
+
+<form class="filters" action="/app/universidade" method="get">
+  <input type="hidden" name="aba" value="<%= filtro.aba %>">
+  <input class="filter-input" name="busca" value="<%= filtro.busca || '' %>" placeholder="Buscar cursos...">
+  <button class="btn btn-outline" type="submit">Buscar</button>
+</form>
+
+<div class="pill-row" style="margin-bottom:18px">
+  <% dados.categorias.forEach((categoria) => { %>
+    <a class="pill <%= filtro.categoria === categoria ? 'active' : '' %>" href="/app/universidade?aba=<%= filtro.aba %>&categoria=<%= encodeURIComponent(categoria) %>&busca=<%= encodeURIComponent(filtro.busca || '') %>"><%= categoria %></a>
+  <% }) %>
+</div>
+
+<section class="grid grid-3">
+  <% if (dados.cursos.length) { %>
+    <% dados.cursos.forEach((curso) => { %>
+      <article class="card">
+        <img class="course-image" src="<%= curso.imagem %>" alt="<%= curso.titulo %>">
+        <div class="meta">
+          <span><%= curso.categoria %></span>
+          <span>Nota <%= curso.nota %></span>
+        </div>
+        <h2 style="font-size:1rem"><%= curso.titulo %></h2>
+        <p class="card-text"><%= curso.professor %> - <%= curso.duracao %> - <%= curso.alunos %> alunos</p>
+        <div class="progress" style="margin-top:12px"><span style="width:<%= curso.progresso %>%"></span></div>
+        <div class="meta"><span><%= curso.progresso %>% concluido</span><span><%= curso.certificado ? 'Certificado emitido' : '' %></span></div>
+        <button class="btn <%= curso.progresso > 0 ? 'btn-soft' : 'btn-primary' %>" type="button"><%= curso.progresso > 0 ? 'Continuar' : 'Comecar' %></button>
+      </article>
+    <% }) %>
+  <% } else { %>
+    <article class="card">Nenhum curso encontrado para os filtros selecionados.</article>
+  <% } %>
+</section>
+
+<%- include("../partials/app-shell-end") %>
+<%- include("../partials/footer") %>

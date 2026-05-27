@@ -1,0 +1,21 @@
+{
+  "name": "inova-link-mvc",
+  "version": "1.0.0",
+  "description": "Sistema INOVA LINK convertido para Node.js, Express, EJS e MySQL no padrao MVC.",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "node app.js",
+    "check": "node --check app.js && node --check app/routes/router.js && node --check app/controllers/inovaController.js && node --check app/models/inovaModel.js && node --check config/pool_conexoes.js"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "dotenv": "^17.2.2",
+    "ejs": "^3.1.10",
+    "express": "^4.21.2",
+    "express-validator": "^7.3.2",
+    "moment": "^2.30.1",
+    "mysql2": "^3.15.1"
+  }
+}

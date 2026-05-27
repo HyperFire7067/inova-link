@@ -1,0 +1,91 @@
+<%- include("../partials/head", { titulo: titulo }) %>
+<%- include("../partials/app-shell-start", { active: active }) %>
+
+<section class="page-header">
+  <div>
+    <h1>Bom dia, Marcos</h1>
+    <p>Quarta-feira, 27 de maio de 2026 - 3 comunicados nao lidos</p>
+  </div>
+  <a class="btn btn-primary" href="/app/comunicados">Ver comunicados</a>
+</section>
+
+<section class="grid grid-4" style="margin-bottom:20px">
+  <% dados.metricas.forEach((metrica) => { %>
+    <article class="metric-card card">
+      <span class="metric-label"><%= metrica.rotulo %></span>
+      <strong style="color:<%= metrica.cor %>"><%= metrica.valor %></strong>
+      <small><%= metrica.detalhe %></small>
+    </article>
+  <% }) %>
+</section>
+
+<section class="grid grid-3">
+  <article class="card span-2">
+    <div class="section-title" style="margin-bottom:8px">
+      <h2 style="font-size:1rem">Engajamento da semana</h2>
+      <p>Acessos e interacoes por dia</p>
+    </div>
+    <div class="chart-bars">
+      <% dados.engajamento.forEach((dia) => { %>
+        <div class="bar">
+          <span style="height:<%= dia.valor * 1.35 %>px"></span>
+          <span><%= dia.dia %></span>
+        </div>
+      <% }) %>
+    </div>
+  </article>
+
+  <article class="card">
+    <div class="section-title" style="margin-bottom:12px">
+      <h2 style="font-size:1rem">Mensagens recentes</h2>
+    </div>
+    <div class="list">
+      <% dados.mensagens.forEach((mensagem) => { %>
+        <a class="list-item" href="/app/chat">
+          <span class="avatar small"><%= mensagem.avatar %></span>
+          <span style="min-width:0">
+            <strong><%= mensagem.nome %></strong>
+            <span class="metric-label" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis"><%= mensagem.texto %></span>
+          </span>
+        </a>
+      <% }) %>
+    </div>
+  </article>
+
+  <article class="card span-2">
+    <div class="section-title" style="margin-bottom:12px">
+      <h2 style="font-size:1rem">Comunicados recentes</h2>
+    </div>
+    <div class="list">
+      <% dados.comunicados.forEach((comunicado) => { %>
+        <a class="list-item" href="/app/comunicados">
+          <span class="avatar small"><%= comunicado.setor.substring(0, 2).toUpperCase() %></span>
+          <span style="min-width:0">
+            <strong><%= comunicado.titulo %></strong>
+            <span class="metric-label"><%= comunicado.setor %> - <%= comunicado.data %></span>
+          </span>
+        </a>
+      <% }) %>
+    </div>
+  </article>
+
+  <article class="card">
+    <div class="section-title" style="margin-bottom:12px">
+      <h2 style="font-size:1rem">Proximos eventos</h2>
+    </div>
+    <div class="list">
+      <% dados.eventos.forEach((evento) => { %>
+        <div class="list-item">
+          <span class="avatar small"><%= evento.tipo.substring(0, 2).toUpperCase() %></span>
+          <span>
+            <strong><%= evento.titulo %></strong>
+            <span class="metric-label"><%= evento.data %></span>
+          </span>
+        </div>
+      <% }) %>
+    </div>
+  </article>
+</section>
+
+<%- include("../partials/app-shell-end") %>
+<%- include("../partials/footer") %>

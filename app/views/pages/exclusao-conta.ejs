@@ -1,0 +1,56 @@
+<%- include("../partials/head", { titulo: titulo }) %>
+
+<main class="section">
+  <div class="container" style="max-width:760px">
+    <a class="btn btn-outline" href="/app/configuracoes">Voltar</a>
+    <article class="card danger-zone" style="margin-top:18px">
+      <h1>Exclusao de Conta</h1>
+      <p class="card-text">Escolha uma alternativa para sua conta. A exclusao permanente exige senha e confirmacao explicita.</p>
+      <%- include("../partials/errors", { errors: errors }) %>
+      <form class="form-stack" action="/exclusao-conta" method="post" data-confirm="Confirma o envio desta solicitacao?">
+        <div>
+          <span class="field-label">O que deseja fazer?</span>
+          <div class="radio-grid">
+            <label class="radio-card">
+              <input type="radio" name="opcao" value="pausar" <%= old.opcao === 'pausar' ? 'checked' : '' %>>
+              <span><strong>Pausar temporariamente</strong><br><small class="metric-label">Seus dados sao preservados e voce pode reativar depois.</small></span>
+            </label>
+            <label class="radio-card">
+              <input type="radio" name="opcao" value="desativar" <%= old.opcao === 'desativar' ? 'checked' : '' %>>
+              <span><strong>Desativar conta</strong><br><small class="metric-label">Seu perfil fica invisivel, mas os dados sao mantidos por 30 dias.</small></span>
+            </label>
+            <label class="radio-card">
+              <input type="radio" name="opcao" value="excluir" <%= old.opcao === 'excluir' ? 'checked' : '' %>>
+              <span><strong style="color:var(--danger)">Excluir permanentemente</strong><br><small class="metric-label">Todos os dados serao removidos de forma irreversivel.</small></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="motivo">Motivo principal</label>
+          <select id="motivo" name="motivo">
+            <option value="">Selecione</option>
+            <% motivos.forEach((motivo) => { %>
+              <option value="<%= motivo %>" <%= old.motivo === motivo ? 'selected' : '' %>><%= motivo %></option>
+            <% }) %>
+          </select>
+        </div>
+        <div class="field">
+          <label for="feedback">Compartilhe mais detalhes</label>
+          <textarea id="feedback" name="feedback"><%= old.feedback || '' %></textarea>
+        </div>
+        <div class="field">
+          <label for="senhaConfirmacao">Senha atual para exclusao permanente</label>
+          <input id="senhaConfirmacao" name="senhaConfirmacao" type="password" placeholder="Digite sua senha atual">
+        </div>
+        <label class="list-item" style="justify-content:flex-start">
+          <input type="checkbox" name="confirmacao" value="1" <%= old.confirmacao ? 'checked' : '' %>>
+          <span>Entendo que a exclusao permanente nao pode ser desfeita.</span>
+        </label>
+        <button class="btn btn-danger" type="submit">Enviar solicitacao</button>
+      </form>
+    </article>
+  </div>
+</main>
+
+<%- include("../partials/footer") %>
